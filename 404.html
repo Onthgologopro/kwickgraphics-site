@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kwick Graphics</title>
+  <script>
+  (function () {
+    var raw = location.pathname || "/";
+    var path = raw.replace(/\/+$/, "") || "/";
+    var key = path.toLowerCase();
+    var map = {
+      "/home": "/",
+      "/home.html": "/",
+      "/index": "/",
+      "/get-a-quote": "/contact.html",
+      "/get-a-quote.html": "/contact.html",
+      "/quote": "/contact.html",
+      "/quote.html": "/contact.html",
+      "/form": "/contact.html",
+      "/form.html": "/contact.html",
+      "/kozychaos-art": "https://kozychaos.com/",
+      "/kozychaos-art.html": "https://kozychaos.com/"
+    };
+    var dest = map[key];
+    if (!dest) {
+      var pages = ["services","logo-design","print-signs","decals-banners","ai-art-to-vector","portfolio","pricing","about","contact"];
+      var slug = key.replace(/^\//, "").replace(/\.html$/, "");
+      if (pages.indexOf(slug) !== -1) dest = "/" + slug + ".html";
+    }
+    if (!dest) dest = "/";
+    location.replace(dest + location.search + location.hash);
+  })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=/">
+</head>
+<body style="font-family: sans-serif; background:#111; color:#FFC315; text-align:center; padding:3rem 1rem;">
+  <p>This page moved. <a href="/" style="color:#FFC315;">Go to Kwick Graphics</a>.</p>
+</body>
+</html>
