@@ -83,13 +83,13 @@ def header(fname):
     links = ""
     for f, label in NAV:
         cur = ' aria-current="page"' if (f == fname or (f == "services.html" and fname in [s[0] for s in SERVICES])) else ""
-        links += f'<a href="{f}"{cur}>{label}</a>'
+        links += f'<a href="{"/" if f == "index.html" else f}"{cur}>{label}</a>'
     cur = ' aria-current="page"' if fname == "contact.html" else ""
     return f'''<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="index.html" aria-label="Kwick Graphics home"><img src="assets/logo-k-192.png" width="44" height="44" alt=""><span>Kwick Graphics</span></a>
+    <a class="brand" href="/" aria-label="Kwick Graphics home"><img src="assets/logo-k-192.png" width="44" height="44" alt=""><span>Kwick Graphics</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn btn-sm" href="contact.html"{cur}>Get a Quote</a></nav>
   </div>
@@ -104,7 +104,7 @@ def footer():
 <footer class="site-footer">
   <div class="wrap fgrid">
     <div>
-      <a class="brand" href="index.html"><img src="assets/logo-k-192.png" width="52" height="52" alt=""><span>Kwick Graphics</span></a>
+      <a class="brand" href="/"><img src="assets/logo-k-192.png" width="52" height="52" alt=""><span>Kwick Graphics</span></a>
       <p class="tag">{TAG}</p>
       <p class="muted">Logo design, print, signs, decals, and banners. Based in Rothschild, Wisconsin, serving central Wisconsin and clients nationwide.</p>
       <p class="badge-vet">Veteran-owned small business</p>
